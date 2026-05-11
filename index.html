@@ -1,124 +1,78 @@
 <!DOCTYPE html>
+<html>
+<head>
+<title>Page Title</title>
+</head>
+<body>
+
+<h1>This is a Heading</h1>
+<p>This is a paragr<!DOCTYPE html>
 <html lang="ml">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Quiz App</title>
 <style>
-    body { font-family: 'Noto Sans Malayalam', sans-serif; background-color: #e8eceb; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; -webkit-tap-highlight-color: transparent; }
-    
-    #game-box { 
-        background: #fff; 
-        padding: 25px; 
-        border-radius: 0px; /* മൊബൈലിൽ ഫുൾ വിഡ്ത്ത് ലഭിക്കാൻ */
-        box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
-        width: 100%; 
-        max-width: 100%; /* ഡിഫോൾട്ട് ആയി ഫുൾ സ്ക്രീൻ */
-        min-height: 100vh;
-        box-sizing: border-box;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-
-    /* വലിയ സ്ക്രീനുകൾക്ക് (PC/Tablet) വേണ്ടിയുള്ള മാറ്റം */
-    @media (min-width: 600px) {
-        #game-box {
-            max-width: 500px;
-            min-height: auto;
-            border-radius: 20px;
-        }
-        body { padding: 20px; }
-    }
-
+    body { font-family: "Noto Sans Malayalam", sans-serif; background-color: #e8eceb; margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; -webkit-tap-highlight-color: transparent; }
+    body::before { content: "Developed by Faris Zaini Mannarkkad 9895993822"; position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-size: 20px; font-weight: bold; color: rgba(0,0,0,0.04); transform: rotate(-30deg); pointer-events: none; z-index: 0; }
+    #game-box { background: #fff; padding: 25px; width: 100%; max-width: 100%; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+    @media (min-width: 600px) { #game-box { max-width: 500px; min-height: auto; border-radius: 20px; } body { padding: 20px; } }
     .header-info { color: #00796b; font-size: 14px; font-weight: bold; margin-bottom: 5px; }
     h2 { color: #2c3e50; font-size: 1.5rem; margin: 5px 0 20px; border-bottom: 3px solid #009688; padding-bottom: 10px; line-height: 1.4; }
-    
     .input-container { position: relative; width: 100%; margin: 25px 0; }
     input { width: 100%; padding: 18px; border: 2px solid #ddd; border-radius: 12px; font-size: 18px; text-align: center; box-sizing: border-box; outline: none; }
-    input:focus { border-color: #009688; }
-    
-    ..dropdown-list { 
-    position: absolute; 
-    top: 100%; 
-    left: 0; 
-    right: 0; 
-    background: white; 
-    border: 1px solid #ccc; 
-    border-radius: 0 0 12px 12px; 
-    max-height: 150px; /* ഇവിടെ ഉയരം കുറച്ചു */
-    overflow-y: auto; 
-    z-index: 999; /* ഇത് ബട്ടണുകൾക്ക് മുകളിൽ വരാൻ സഹായിക്കും */
-    display: none; 
-    text-align: left; 
-    box-shadow: 0 5px 15px rgba(0,0,0,0.2); 
-}
+    .dropdown-list { position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid #ccc; border-radius: 0 0 12px 12px; max-height: 150px; overflow-y: auto; z-index: 999; display: none; text-align: left; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
     .dropdown-item { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid #eee; cursor: pointer; }
     .delete-btn { color: #d32f2f; font-weight: bold; padding: 5px 10px; font-size: 20px; }
-    
     .btn { display: block; width: 100%; padding: 18px; margin: 12px 0; border: none; border-radius: 15px; font-size: 18px; cursor: pointer; font-weight: bold; transition: 0.2s; box-sizing: border-box; }
     .start-btn { background: #009688; color: white; box-shadow: 0 4px 10px rgba(0,150,136,0.3); }
     .option-btn { background: #f8fbfb; border: 1px solid #cfd8dc; text-align: right; padding-right: 25px; font-weight: normal; color: #37474f; font-size: 17px; }
-    .option-btn:active { background: #009688; color: white; transform: translateY(2px); }
-    
     #info-bar { display: flex; justify-content: space-between; margin-bottom: 20px; font-size: 16px; font-weight: bold; color: #546e7a; }
     .hidden { display: none; }
-    
     .certificate { background: #fff; border: 6px double #009688; padding: 20px; margin: 15px 0; border-radius: 15px; }
-    .cert-row { display: flex; justify-content: space-between; margin: 12px 0; border-bottom: 1px dashed #ccc; padding-bottom: 6px; font-size: 17px; }
+    .cert-row { display: flex; justify-content: space-between; margin: 8px 0; border-bottom: 1px dashed #ccc; padding-bottom: 4px; font-size: 15px; }
     .point-box { background: #fff3e0; padding: 12px; border-radius: 10px; border: 1px solid #ffe0b2; margin: 15px 0; color: #e65100; }
-    .success-msg { margin-top: 15px; padding: 10px; background: #e0f2f1; color: #00695c; border-radius: 10px; font-size: 15px; line-height: 1.6; }
-    .instruction { background: #fff9c4; padding: 15px; border-radius: 10px; border: 1px solid #fbc02d; font-weight: bold; font-size: 14px; margin-top: 10px; color: #5d4037; }
+    .success-msg { margin-top: 15px; padding: 10px; background: #e0f2f1; color: #00695c; border-radius: 10px; font-size: 14px; line-height: 1.6; text-align: center; }
 </style>
 </head>
 <body>
 <div id="game-box">
+    <div style="text-align:center; font-size:10px; color:#ccc; margin-bottom:5px;">Faris Zaini Mannarkkad | 9895993822</div>
     <div id="start-screen">
-        <div class="header-info">ഫിഖ്ഹ്  - പാർട്ട് 1</div>
-        <h2>ക്ലാസ് 5 | പാഠം 3<br><span style="color:#00796b;">പ്രകൃതി രക്തം </span></h2>
+        <div class="header-info">ഫിഖ്ഹ് - പാർട്ട് 1</div>
+        <h2>ക്ലാസ് 8 | പാഠം 1<br><span style="color:#00796b;">ത്വഹാറത്ത്</span></h2>
         <div class="input-container">
             <input type="text" id="player-name" placeholder="നിങ്ങളുടെ പേര് ടൈപ്പ് ചെയ്യുക" autocomplete="off" onfocus="showDropdown()">
             <div id="names-dropdown" class="dropdown-list"></div>
         </div>
         <button class="btn start-btn" onclick="startGame()">ക്വിസ് തുടങ്ങാം</button>
     </div>
-
     <div id="quiz-screen" class="hidden">
         <div id="info-bar"><span>ചോദ്യം: <span id="q-no"></span>/<span id="total-q"></span></span><span id="timer">⏱ <span id="seconds">0</span>s</span></div>
         <div id="question" style="font-size:1.3rem; font-weight:bold; margin-bottom:30px; text-align: right; line-height: 1.6; color:#2c3e50;"></div>
         <div id="options"></div>
     </div>
-
     <div id="win-screen" class="hidden">
-        <h2 style="color: #2e7d32; border: none;">🎉 അഭിനന്ദനങ്ങൾ!</h2>
+        <h2 style="color: #2e7d32; border: none; text-align:center;">🎉 അഭിനന്ദനങ്ങൾ!</h2>
         <div class="certificate">
-            <h3>വിജയ സർട്ടിഫിക്കറ്റ്</h3>
+            <h3 style="text-align:center; margin-top:0;">വിജയ സർട്ടിഫിക്കറ്റ്</h3>
             <div class="cert-row"><span>പേര്:</span> <b id="final-name"></b></div>
             <div class="cert-row"><span>ശ്രമം:</span> <b id="final-attempts"></b></div>
             <div class="cert-row"><span>സമയം:</span> <b><span id="final-duration"></span> s</b></div>
-            <div class="cert-row"><span>പൂർത്തിയാക്കിയ സമയം:</span> <b id="final-real-time"></b></div>
-            <div class="point-box">
-    <div style="display:flex; justify-content:space-between; font-size:19px;">
-        <span>ആകെ പോയിന്റ്:</span> 
-        <b id="final-points"></b>
-    </div>
-    <div style="font-size:13px; font-weight:bold; color:#d35400; margin-top:8px;">
-        ⚠️ കുറഞ്ഞ പോയിന്റ് ലഭിക്കുന്നവർക്കാണ് ഒന്നാം സ്ഥാനം
-    </div>
-</div>
-            <div class="success-msg">ക്ലാസ് 5 ഫിഖ്ഹ്  (പാർട്ട് 1)<br>പാഠം 3: പ്രകൃതി രക്തം  വിജയിച്ചു.</div>
+            <div class="cert-row"><span>പൂർത്തിയാക്കിയത്:</span> <b id="final-real-time"></b></div>
+            <div class="point-box"><div style="display:flex; justify-content:space-between; font-size:18px;"><span>ആകെ പോയിന്റ്:</span> <b id="final-points"></b></div></div>
+            <div class="success-msg">ക്ലാസ് 8 ഫിഖ്ഹ് (പാർട്ട് 1)<br>പാഠം 1: ത്വഹാറത്ത് വിജയിച്ചു.</div>
+            <p style="text-align:center; font-size:11px; color:#00796b; margin-top:10px;">Developed by Faris Zaini Mannarkkad (9895993822)</p>
         </div>
-        <div class="instruction">📸 ഈ സർട്ടിഫിക്കറ്റ് സ്ക്രീൻഷോട്ട് എടുത്ത് ഉസ്താദിന് അയച്ചു കൊടുക്കുക.</div>
-        <button class="btn start-btn" style="margin-top:20px;" onclick="location.reload()">വീണ്ടും കളിക്കുക</button>
+        <p style="background: #fff9c4; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: bold; text-align: center;">📸 ഈ സർട്ടിഫിക്കറ്റ് സ്ക്രീൻഷോട്ട് എടുത്ത് ഉസ്താദിന് അയച്ചു കൊടുക്കുക.</p>
+        <button class="btn start-btn" onclick="location.reload()">വീണ്ടും കളിക്കുക</button>
     </div>
-
     <div id="error-screen" class="hidden">
         <h2 style="color: #c62828; border: none;">പരാജയപ്പെട്ടു!</h2>
         <div id="fail-msg" style="background:#ffebee; padding:20px; border-radius:15px; margin-bottom:20px; font-size:18px;"></div>
         <button class="btn start-btn" onclick="location.reload()">വീണ്ടും ശ്രമിക്കുക</button>
     </div>
 </div>
-
 <script>
 const quizData = [
     { q: "സ്ത്രീകളിൽ നിന്ന് പുറപ്പെടുന്ന പ്രധാനപ്പെട്ട മൂന്ന് രക്തങ്ങൾ ഏതെല്ലാമാണ്?", a: "ഹൈള്, നിഫാസ്, ഇസ്തിഹാള", o: ["ഹൈള്, നിഫാസ്, ഇസ്തിഹാള", "ഹൈള് മാത്രം", "നിഫാസ് മാത്രം"] },
@@ -153,17 +107,14 @@ const quizData = [
     { q: "ശുദ്ധിയുള്ള കാലാവധി കൂടിയാൽ എത്ര ദിവസം വരെയാകാം?", a: "അതിന് പരിധിയില്ല", o: ["30 ദിവസം", "100 ദിവസം", "അതിന് പരിധിയില്ല"] },
     { q: "ഈ പാഠം പഠിപ്പിക്കുന്നത് എന്തിനെക്കുറിച്ചാണ്?", a: "സ്ത്രീകളുടെ ശുദ്ധി നിയമങ്ങൾ", o: ["യാത്രാ നിയമങ്ങൾ", "സ്ത്രീകളുടെ ശുദ്ധി നിയമങ്ങൾ", "ഭക്ഷണ നിയമങ്ങൾ"] },
 ];
-;
 let currentIndex = 0, secondsElapsed = 0, timerInterval, playerName = "", attempts = 1;
-
 window.onload = updateDropdown;
-
 function startGame() {
     playerName = document.getElementById("player-name").value.trim();
     if (!playerName) { alert("പേര് നൽകുക!"); return; }
     let players = JSON.parse(localStorage.getItem("all_players")) || [];
     if (!players.includes(playerName)) { players.push(playerName); localStorage.setItem("all_players", JSON.stringify(players)); }
-    let storageKey = "stats_" + playerName + "_" + "ഫിഖ്ഹ് " + "_L" + "3";
+    let storageKey = "stats_" + playerName + "_" + "ഫിഖ്ഹ്" + "_L" + "1";
     let stats = JSON.parse(localStorage.getItem(storageKey)) || { count: 0 };
     attempts = stats.count + 1;
     localStorage.setItem(storageKey, JSON.stringify({ count: attempts }));
@@ -174,32 +125,24 @@ function startGame() {
     timerInterval = setInterval(() => { secondsElapsed++; document.getElementById("seconds").innerText = secondsElapsed; }, 1000);
     showQuestion();
 }
-
 function updateDropdown() {
     const list = document.getElementById("names-dropdown"); list.innerHTML = "";
     const players = JSON.parse(localStorage.getItem("all_players")) || [];
     players.forEach(name => {
         let item = document.createElement("div"); item.className = "dropdown-item";
-        item.onmousedown = () => { document.getElementById("player-name").value = name; document.getElementById('names-dropdown').style.display = 'none'; };
+        item.onmousedown = () => { document.getElementById("player-name").value = name; document.getElementById("names-dropdown").style.display = "none"; };
         item.innerHTML = "<span>" + name + "</span><span class='delete-btn' onclick='event.stopPropagation(); deleteName(\"" + name + "\")'>✕</span>";
         list.appendChild(item);
     });
 }
-
 function deleteName(name) {
     let players = JSON.parse(localStorage.getItem("all_players")) || [];
     players = players.filter(p => p !== name);
     localStorage.setItem("all_players", JSON.stringify(players));
     updateDropdown();
 }
-
-function showDropdown() { 
-    const players = JSON.parse(localStorage.getItem("all_players")) || [];
-    if(players.length > 0) document.getElementById('names-dropdown').style.display = 'block';
-}
-
+function showDropdown() { const p = JSON.parse(localStorage.getItem("all_players")) || []; if(p.length > 0) document.getElementById("names-dropdown").style.display = "block"; }
 function shuffle(array) { return array.sort(() => Math.random() - 0.5); }
-
 function showQuestion() {
     let q = quizData[currentIndex];
     document.getElementById("q-no").innerText = currentIndex + 1;
@@ -212,29 +155,21 @@ function showQuestion() {
         optDiv.appendChild(btn);
     });
 }
-
-function gameOver(correct) { 
-    clearInterval(timerInterval); 
-    document.getElementById("quiz-screen").classList.add("hidden"); 
-    document.getElementById("error-screen").classList.remove("hidden"); 
-    document.getElementById("fail-msg").innerHTML = "ഉത്തരം തെറ്റാണ്! <br><br>ശരിയായ ഉത്തരം: <br><b style='color:#009688;'>" + correct + "</b>"; 
-}
-
+function gameOver(correct) { clearInterval(timerInterval); document.getElementById("quiz-screen").classList.add("hidden"); document.getElementById("error-screen").classList.remove("hidden"); document.getElementById("fail-msg").innerHTML = "ഉത്തരം തെറ്റാണ്! <br><br>ശരിയായ ഉത്തരം: <br><b style='color:#009688;'>" + correct + "</b>"; }
 function showWin() {
     clearInterval(timerInterval);
     document.getElementById("quiz-screen").classList.add("hidden");
     document.getElementById("win-screen").classList.remove("hidden");
     document.getElementById("final-name").innerText = playerName;
     document.getElementById("final-attempts").innerText = attempts;
-    document.getElementById("final-duration").innerText = secondsElapsed; // ഇത് കളിക്കാൻ എടുത്ത സമയം
+    document.getElementById("final-duration").innerText = secondsElapsed;
     document.getElementById("final-points").innerText = (attempts * 100) + secondsElapsed;
-
-    // നിലവിലെ സമയം കാണിക്കാൻ താഴെ പറയുന്നവ ചേർക്കുക
     const now = new Date();
-    const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
-    const dateStr = now.toLocaleDateString('en-GB'); 
-    document.getElementById("final-real-time").innerText = timeStr + " | " + dateStr;
+    document.getElementById("final-real-time").innerText = now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true }) + " | " + now.toLocaleDateString("en-GB");
 }
 </script>
+</body>
+</html>aph.</p>
+
 </body>
 </html>
